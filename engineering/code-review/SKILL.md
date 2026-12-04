@@ -17,6 +17,15 @@ Run focused checks when practical and useful to resolve uncertainty. Distinguish
 
 Review and report. Do not edit the code, add dependencies or publish feedback unless requested.
 
+## Keep the review proportionate
+
+A review serves the change's purpose. Each finding names a concrete cost: a defect, a performance or security risk, a breach of a documented convention, or a readability problem a colleague would genuinely trip over. Each correction is _proportionate_: the smallest edit, within the change's purpose, that removes that cost.
+
+- **Scope:** findings address code the change adds or alters and the consequences it creates. Problems the change merely sits beside go in a short follow-ups list, one line each. For a codebase review, the agreed area is the scope.
+- **Size:** prefer corrections that delete, inline or rearrange code. When the only correction would substantially grow the change (a new abstraction, a refactor beyond the touched code, new infrastructure, or tests for behaviour the change did not touch), record it as a follow-up. A Must fix defect remains a finding: propose the minimal fix and list any larger remedy as a follow-up.
+- **Taste:** leave settled taste alone. Where reasonable engineers could choose either way and no documented convention decides (alternative names, member ordering, equivalent syntax, formatting that tooling owns), stay silent. Raise one only when it materially costs comprehension.
+- **Volume:** report a repeated pattern once, listing its locations. A short review of findings that matter beats a long one.
+
 ## General review principles
 
 ### Simplicity and readability
@@ -38,7 +47,7 @@ Examine the following in context:
 - Nested calls in production and test code, including Arrange steps and helpers: assign awaited results, constructed objects and request bodies to role-named variables before using them. Flag calls chained onto parenthesised `await` expressions and arguments constructed inside another call. Follow existing naming and separate steps in longer sequences with blank lines; see [TDD's .NET conventions](../tdd/SKILL.md#name-intermediate-values-instead-of-nesting-calls).
 - Oversized changesets: identify unrelated concerns or independently reviewable slices that would make the change easier to assess and integrate.
 
-Offer the simplest useful correction. Avoid replacing one complexity with another or turning a review into an unrelated redesign.
+Offer the simplest useful correction, without replacing one complexity with another.
 
 ### Correctness, performance and impact
 
@@ -93,14 +102,15 @@ Review UI states and relevant Storybook coverage. The user's front-end approach 
 ## Classify actionable findings
 
 - **Must fix:** A concrete issue that would break production, cause performance problems or expose a security risk. Explain the evidence, conditions and impact.
-- **Should fix:** Other actionable readability, design, convention, dependency, test-quality or maintainability issues. These are worthwhile corrections, not dismissible nits.
+- **Should fix:** Other readability, design, convention, dependency, test-quality or maintainability issues with a concrete cost and a proportionate correction.
+- **Follow-ups:** Out-of-scope problems and remedies too large for this change. One line each; they are not requested in this change.
 
-Do not inflate severity to force attention or manufacture findings. If a concern remains uncertain, investigate where practical or present the specific open question as such. Keep positive observations and justified new conventions separate from defects.
+Every finding is Must fix or Should fix; there is no nit tier. Do not inflate severity to force attention or manufacture findings. If a concern remains uncertain, investigate where practical or present the specific open question as such. Keep positive observations and justified new conventions separate from defects.
 
 ## Present the review
 
 Provide inline findings tied to precise file locations where supported. Keep ranges tight and explain the issue, impact and a useful direction for correction. Otherwise use clickable file references or PR diff links appropriate to the environment. Each finding should stand on its own without requiring the user to reconstruct the review.
 
-Accompany the inline feedback with a concise summary grouped by Must fix and Should fix, plus new conventions and departures, including whether new dependencies are justified. Avoid repeating every inline paragraph in the summary. Briefly state material verification or scope limits. If no actionable issues were found, say so without claiming the code is defect-free.
+Accompany the inline feedback with a concise summary grouped by Must fix and Should fix, then follow-ups, plus new conventions and departures, including whether new dependencies are justified. Avoid repeating every inline paragraph in the summary. Briefly state material verification or scope limits. If no actionable issues were found, say so without claiming the code is defect-free.
 
-For a PR, present the concrete review here first, then ask whether to post those comments to the PR. If posting is already explicitly authorised, follow that authorisation without asking again. Do not submit an approval, request-changes verdict or merge without explicit instruction. For local or codebase reviews, omit the PR publication question unless a relevant PR is part of the task.
+For a PR, present the concrete review here first, then ask whether to post those comments to the PR. Follow-ups belong in the summary, not inline comments. If posting is already explicitly authorised, follow that authorisation without asking again. Do not submit an approval, request-changes verdict or merge without explicit instruction. For local or codebase reviews, omit the PR publication question unless a relevant PR is part of the task.
