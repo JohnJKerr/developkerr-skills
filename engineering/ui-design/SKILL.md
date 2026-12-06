@@ -7,7 +7,7 @@ description: Design or review websites and applications with deliberate visual c
 
 Create interfaces shaped by their content, audience and tasks. Avoid the recognisable combination of unchanged defaults, perfect symmetry and decoration used to fill space. Aim for a considered interface that users can understand and act on without feeling overwhelmed.
 
-Apply this guidance when designing new interfaces and reviewing existing ones. The smells below are prompts for judgement, not prohibitions. A familiar pattern can be the right choice when it supports a task or an established brand. Do not replace a useful convention merely to appear different, or turn these preferences into another fixed template.
+Apply this guidance when designing new interfaces and reviewing existing ones. The kill list names unmotivated defaults to remove; a listed pattern can stay only with a concrete reason tied to the task, the medium or an established brand. Do not replace a useful convention merely to appear different, or turn these preferences into another fixed template.
 
 ## Ground the design
 
@@ -29,89 +29,13 @@ Let content determine section structure and length. Keep alignment and spacing c
 
 ## Use credible content
 
-Write concrete labels and copy that explain actual behaviour, benefits and decisions. Do not fill a layout with generic claims. Never invent customers, company logos, testimonials, people, usage figures, uptime claims or other evidence. If sample content is necessary for a mockup, identify it as sample content and use plausible variation; do not pass it off as verified product data.
+Write concrete labels and copy that explain actual behaviour, benefits and decisions in the user's terms. Do not fill a layout with generic claims, or with details of how the product was built that users do not need. Never invent customers, company logos, testimonials, people, usage figures, uptime claims or other evidence. If sample content is necessary for a mockup, identify it as sample content and use plausible variation; do not pass it off as verified product data.
 
 Represent chart data honestly. Preserve real variability, gaps and unfavourable outcomes. Choose charts, tables and metrics because they answer a user question, rather than to make a dashboard look complete.
 
-## Check for formulaic defaults
+## Check the kill list
 
-Use this list when choosing a direction and reviewing the result. Look especially for clusters and repetition. A pattern's presence alone is not proof of poor design; assess whether it contributes meaning or merely repeats a default. Where a listed pattern is retained, have a concrete reason tied to the task or established visual language.
-
-### Typography
-
-- All-caps, letter-spaced eyebrows above every heading, such as “FEATURES” or “HOW IT WORKS”.
-- Inter or Geist used everywhere without considering typographic character.
-- One gradient word in a headline, or an italic serif accent word inside a sans headline.
-- Oversized hero headlines followed by muted grey subheads as a default composition.
-- Three-beat headings such as “Fast. Secure. Simple.”
-
-Choose type for readability, hierarchy and the product's voice. Avoid trading legibility for personality or substituting another fashionable font automatically.
-
-### Colour and surface
-
-- Indigo-to-violet or purple-to-blue gradients.
-- Blurred gradient orbs behind a hero.
-- Glassmorphism cards with backdrop blur and white/10 borders.
-- Faint grid or dot backgrounds with radial fades.
-- Untouched Tailwind palettes, such as indigo-500 and slate-900.
-- Dark mode with neon glows around borders and buttons.
-
-Give colour and surface treatments a role in brand, grouping, emphasis or state. Use a coherent palette and sufficient contrast rather than a decorative effect on every surface.
-
-### Layout
-
-- A centred hero with a pill badge such as “✨ New: …”, followed by primary and ghost buttons.
-- Three-column feature grids with rounded-square icons, titles and two-line descriptions.
-- Bento grids used regardless of content relationships.
-- Every section repeating eyebrow, H2, subhead and grid.
-- Generic stats rows such as “10k+ users · 99.9% uptime · 24/7 support”.
-- Logo clouds of nonexistent companies.
-- Invented testimonials with initial-letter avatars.
-- Three-tier pricing with the middle tier labelled “Most popular”.
-- An automatic FAQ accordion followed by a four-column footer of dead links.
-
-Include sections because they answer real questions. Pricing emphasis needs a basis in the offer; FAQs need actual questions; links need meaningful destinations. Omit unsupported content rather than filling template slots.
-
-### Components
-
-- The same large radius, such as rounded-2xl, on everything.
-- Decorative Lucide icons such as Sparkles, Zap, Rocket and Shield.
-- “✨” as shorthand for anything AI, or emoji as section icons.
-- Cards with coloured left-border accents.
-- Pill badges scattered throughout the interface.
-- Hover-lift and shadows on every card, including noninteractive ones.
-- An arrow “→” appended to every button.
-- Gradient or animated shimmer borders.
-- Pulsing green “live” status dots.
-- shadcn/ui defaults left exactly as shipped.
-- Cards nested inside cards.
-
-Use shape, icons and emphasis consistently with their meaning. Interaction cues should correspond to actual behaviour; reserve badges and status indicators for information users need.
-
-### Dashboards
-
-- Automatic KPI card rows with green “+12.5%” trend arrows.
-- Suspiciously smooth chart data.
-- The default sidebar of icons and labels with an avatar pinned at the bottom.
-- Every metric boxed in its own card.
-
-Organise around monitoring, comparison or action needs. Explain metric context and whether a change is beneficial; a positive number is not always good. Choose navigation for the information architecture and group related metrics so users can understand them together.
-
-### Motion
-
-- Fade-up-on-scroll on every section.
-- Staggered entrances on every grid item.
-
-Use motion to clarify feedback, continuity or changes of state. Keep content readily available and respect reduced-motion preferences.
-
-### Copy
-
-- “Supercharge”, “seamless”, “unlock”, “elevate”, “effortless” and “everything you need to…”.
-- Em dashes throughout.
-- “Built for X, by Y”.
-- Placeholder numbers that are conspicuously round.
-
-Prefer specific, credible language and natural sentence rhythm. Do not replace round numbers with invented precise figures to create credibility.
+Read [kill-list.md](kill-list.md) when choosing a direction and on every review and revision pass. Apply its central test to each element: a flourish stays only if it communicates state, shows hierarchy or guides attention to a useful action. Then review every element and every user-facing string from the user's point of view, and decide what to keep, rewrite or remove. Do not treat a clean pass against the list as proof that the design is right.
 
 ## Review and deliver
 
