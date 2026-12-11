@@ -79,9 +79,9 @@ Prefer meaningful domain state over bags of raw property setters. Builders shoul
 
 ### Prefer explicit control flow and method bodies
 
-Apply this to production and test code, including helpers. Prefer named intermediate variables and clear `if` statements or guard clauses over long chains of conditions and ternaries. Keep dependent checks sequential so later operations run only after their prerequisites succeed.
+Apply this to production and test code, including helpers. Avoid nested ternaries. Prefer named intermediate variables and fail-fast `if` statements or guard clauses that return early, one decision each, in small named methods over long chains of conditions and ternaries. Keep dependent checks sequential so later operations run only after their prerequisites succeed.
 
-Use block-bodied methods for multi-step logic, validation and branching rather than packing those decisions into an expression-bodied member (`=>`). The same preference applies to complex lambdas: use a block body or extract a named method. Simple single-expression members can remain concise.
+Reserve expression-bodied members (`=>`) for simple single-line members, including single-line `??` fallbacks such as `x ?? throw …`. Use block-bodied methods instead of `=>` whenever a member branches (a ternary or `switch` expression), validates, performs multi-step logic or spans multiple lines; turn a computed property containing such logic into a block-bodied method. Inline lambdas such as LINQ selectors can stay concise unless they are complex, in which case use a block body or extract a named method.
 
 ### Name intermediate values instead of nesting calls
 
