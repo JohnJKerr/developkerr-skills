@@ -5,7 +5,7 @@ description: Draft, review or revise marketing copy for landing pages, sales pag
 
 # Copywriting
 
-When the piece should sound like John Kerr, use `writing-in-my-voice` alongside this skill. Find it by name in the available skills or open its [repository entrypoint](../writing-in-my-voice/SKILL.md). Follow its drafting and review rules where they apply.
+When the piece should sound like John Kerr, use `writing-in-my-voice` alongside this skill. Find it by name in the available skills or open its [repository entrypoint](../writing-in-my-voice/SKILL.md). Follow its drafting and review rules where they apply. When both apply, `copywriting` governs the substance (one clear point, concrete and checkable claims, evidence gaps and title promise), while `writing-in-my-voice` takes precedence on sentence length, transitions and any phrasing fixes that clash.
 
 ## Find something worth saying
 
@@ -29,6 +29,6 @@ For layout-dependent copy, draft and revise in a visual representation of the in
 
 ## Cut until every word earns its place
 
-Shorten good sentences while preserving their meaning, voice and rhythm. Apply Kaplan’s Law of Words. A word that does no work weakens the line. Use the same test on sentences and paragraphs. Try removing each part and put it back only if the passage loses meaning, necessary context, proof or a useful beat.
+Shorten good sentences while preserving their meaning, voice and rhythm. Apply Kaplan’s Law of Words. A word that does no work weakens the line. Use the same test on sentences and paragraphs. Try removing each part and put it back only if the passage loses meaning, necessary context, proof or a useful beat. Cutting filler should not flatten conversational rhythm into punchy landing-page cadence. When `writing-in-my-voice` applies, run its read-aloud voice check after cutting.
 
 Read the result as the customer would encounter it. Judge the copy by what it delivers on the page, regardless of how long it took to write. Return the requested draft, revision or review, and identify any gaps in evidence or customer language that materially affect the result.
