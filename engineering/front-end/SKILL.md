@@ -13,15 +13,17 @@ Build simple, readable components that the user can inspect and test through Sto
 
 Keep responsibility and the data needed to fulfil it close together. Feature components should own their data retrieval and mutations rather than require a chain of ancestors and intermediaries to supply server state or operations.
 
-Lightweight reusable components may receive direct props. Prop passing is not inherently wrong; heavy prop drilling is a smell that responsibilities or boundaries need reconsidering. Do not introduce a global store, context hierarchy or other abstraction merely to eliminate every prop. Share data-access code when it provides a concrete benefit while keeping ownership clear.
+Keep props minimal. Pass reusable components only the values and callbacks they use. Avoid threading data or handlers through components that only forward them. Do not introduce a global store or context hierarchy solely to eliminate props.
 
 Keep components and control flow readable. Prefer named intermediate variables and clear conditionals or guard clauses over long chains of conditions, heavily nested expressions and ternaries. For functions or callbacks with multiple steps or decisions, prefer a block body with explicit statements or extract a named function rather than a complex expression-bodied arrow function. Simple single-expression functions can remain concise. Write self-documenting code that does not need comments: express intent through clear component, variable and function names and straightforward structure rather than explaining unclear code with comments. Record a non-obvious decision or external constraint in an ADR rather than a comment; see [`remove-comments`](../remove-comments/SKILL.md). Avoid hasty abstractions, excessive DRY and unnecessary dependencies. Follow existing project patterns unless a change is justified and discussed.
 
 ### Use state deliberately
 
+Minimise `useState` and `useEffect`. Reserve local state for information that must persist across renders and has no existing owner. Reserve effects for synchronising with external systems. Handle user actions in event handlers.
+
 Prefer ordinary or derived variables when persistent reactive state is unnecessary. Derive values from existing inputs or query results rather than copying them into local state and synchronising them.
 
-Prefer form state for user input and interactions that naturally belong to a form. Make the choice between form state and `useState` defensible: explain what owns the state and why the chosen approach fits the interaction. Use the project's established form facilities where available; a preference for form state does not justify forcing unrelated UI state into a form.
+Prefer the project's form state for field values, validation and submission status. Derive conditional fields and button availability from that state. Keep unrelated UI state outside the form.
 
 Obtain explicit user permission before introducing `useState` or `useEffect`. The check before `useState` exists to ensure form state has been considered and any departure from that preference is justified. Explain the concrete need and relevant alternatives. Reuse permission already given for the relevant work rather than asking again.
 
@@ -43,13 +45,32 @@ Keep business rules in the back end. The UI can present available actions, valid
 
 ## Preferred stack conventions
 
+Prefer TypeScript over JavaScript for new front-end code. Use `.tsx` for React components with JSX and `.ts` for code without JSX. Follow existing project conventions in JavaScript-only projects.
+
 ### React applications
 
 Prefer React, TypeScript, Tailwind and DaisyUI. Use React Query for server data retrieval and mutations, owned by the components that need them. Avoid duplicating query results in local state or fetching through effects when query mechanisms already express the requirement.
 
+A component with a data dependency can call the project's React Query hook directly. For example, pass a listing ID to a details panel and let it query the listing. Consumers of the same data can share a query key and cache without passing query results through ancestors.
+
 Follow the project's existing query-key, mutation and cache-update conventions. Account for the relevant UI changes after a mutation using the query mechanisms appropriate to that project. Do not add a parallel state or data-fetching framework without a demonstrated need and discussion.
 
 Use DaisyUI components and Tailwind styling consistently with the existing UI. Preserve established visual patterns while keeping component responsibilities clear.
+
+#### Conditional rendering
+
+Render optional JSX with a named boolean and `&&`. Avoid ternaries that return `null`.
+
+```tsx
+const hasListings = listings.length > 0;
+return <>{hasListings && <ListingTable listings={listings} />}</>;
+```
+
+Make the left side a boolean. `{count && <Badge />}` renders `0` when the count is zero. Use `{count > 0 && <Badge />}` or name the condition.
+
+For two or more alternatives, prefer separate named conditions such as `{isLoading && <Spinner />}` and `{hasError && <ErrorMessage />}`, early returns or an extracted component. If conditions can overlap and only one view should appear, use early returns to make precedence clear.
+
+Never nest ternaries in JSX. A short ternary for an attribute or text value, such as `className` or a label, is fine.
 
 ### Static Astro sites
 
