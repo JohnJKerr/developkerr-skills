@@ -14,7 +14,7 @@ public class CheckForUpdates(SkillCatalogue catalogue)
         OpenWorld = false
     )]
     [Description(
-        "Compare the DevelopKerr skills you have on record with the current ones. Send every skill you have, with the fingerprints saved from list_skills or get_skill, or calculated with `sha256sum` on each of its files. Returns missing skills (available but not on your record), changed skills with the files that differ, and unrecognised skills (renamed, removed or from elsewhere). Get the current text with get_skill. Ask the user before installing missing skills or deleting unrecognised ones."
+        "Compare the DevelopKerr skills you have on record with the current ones. Send every skill you have, with the fingerprints saved from list_skills or get_skill, or calculated with `sha256sum` on each of its files. A skill sent without fingerprints is reported as changed. Returns missing skills (available but not on your record), changed skills with the files that differ, and unrecognised skills (renamed, removed or from elsewhere). Get the current text with get_skill. Ask the user before installing missing skills or deleting unrecognised ones."
     )]
     public SkillUpdates Execute(
         [Description("Every skill on record. Send an empty list if there are none.")]
@@ -74,11 +74,12 @@ public class CheckForUpdates(SkillCatalogue catalogue)
 
     private static List<string> FindChangedFiles(CatalogueSkill skill, RecordedSkill recordedSkill)
     {
+        var recordedFiles = recordedSkill.Files ?? new Dictionary<string, string>();
         var currentPaths = skill.Files.Select(file => file.Path).ToHashSet();
-        var removedPaths = recordedSkill.Files.Keys.Where(path => !currentPaths.Contains(path));
+        var removedPaths = recordedFiles.Keys.Where(path => !currentPaths.Contains(path));
 
         return skill.Files
-            .Where(file => !file.Matches(recordedSkill.Files.GetValueOrDefault(file.Path)))
+            .Where(file => !file.Matches(recordedFiles.GetValueOrDefault(file.Path)))
             .Select(file => file.Path)
             .Concat(removedPaths)
             .ToList();

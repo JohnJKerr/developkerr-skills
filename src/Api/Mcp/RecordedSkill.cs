@@ -7,5 +7,5 @@ public sealed record RecordedSkill(
     [property: Description(
         "The SHA-256 fingerprint of each of the skill's files, keyed by its path within the skill folder, such as SKILL.md."
     )]
-        IReadOnlyDictionary<string, string> Files
+        IReadOnlyDictionary<string, string>? Files = null
 );

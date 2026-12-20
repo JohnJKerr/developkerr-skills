@@ -121,6 +121,23 @@ public class WhenCheckingForUpdates
         updates.Changed.ShouldBeEmpty();
     }
 
+    [Fact]
+    public void Skills_recorded_without_fingerprints_are_changed()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "tdd");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var recordedSkill = new RecordedSkill("tdd");
+
+        // Act
+        var updates = tool.Execute([recordedSkill]);
+
+        // Assert
+        Describe(updates.Changed).ShouldBe(["tdd: SKILL.md"]);
+    }
+
     private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
     {
         return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");
