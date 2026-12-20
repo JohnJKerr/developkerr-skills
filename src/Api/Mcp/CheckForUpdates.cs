@@ -14,7 +14,7 @@ public class CheckForUpdates(SkillCatalogue catalogue)
         OpenWorld = false
     )]
     [Description(
-        "Compare the DevelopKerr skills you have on record with the current ones. Send every skill you have, with the fingerprints saved from list_skills or get_skill, or calculated with `sha256sum` on each of its files. A skill sent without fingerprints is reported as changed. Returns missing skills (available but not on your record), changed skills with the files that differ, and unrecognised skills (renamed, removed or from elsewhere). Get the current text with get_skill. Ask the user before installing missing skills or deleting unrecognised ones."
+        "Compare the DevelopKerr skills you have on record with the current ones. Send every skill you have, with the fingerprints saved from list_skills or get_skill, or calculated with `sha256sum` on each of its files. A skill sent without fingerprints is reported as changed. If the skills are installed in more than one place, such as in several agents' skill folders, check each copy with its own call, and follow symlinks to the files they point to. Returns missing skills (available but not on your record), changed skills with the files that differ, and unrecognised skills (renamed, removed or from elsewhere). Get the current text with get_skill. Ask the user before installing missing skills or deleting unrecognised ones."
     )]
     public SkillUpdates Execute(
         [Description("Every skill on record. Send an empty list if there are none.")]

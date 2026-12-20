@@ -72,7 +72,7 @@ Skills then appear as `developkerr:<skill>`, for example `/developkerr:tdd`. Cli
 | `get_skill` | Get a skill's instructions and supporting files by name. |
 | `check_for_updates` | Compare the skills you have with the current ones and list those missing, changed or unrecognised. |
 
-To check for updates, an agent sends the fingerprints it saved from `list_skills` or `get_skill`. Without saved ones, or to detect local edits, it can calculate them with `sha256sum` on each skill file.
+To check for updates, an agent sends the fingerprints it saved from `list_skills` or `get_skill`. Without saved ones, or to detect local edits, it can calculate them with `sha256sum` on each skill file. Where skills are installed in more than one place, it checks each copy separately, following symlinks.
 
 To run the server locally with the .NET 10 SDK, then connect to `http://localhost:5000/mcp`:
 
