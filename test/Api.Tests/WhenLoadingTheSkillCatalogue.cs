@@ -16,7 +16,7 @@ public class WhenLoadingTheSkillCatalogue
         var catalogue = SkillCatalogue.Load(folder.Path);
 
         // Assert
-        var names = catalogue.Select(package => package.Skill.ProtocolSkill!.Frontmatter["name"]!.ToString());
+        var names = catalogue.Packages.Select(package => package.Skill.ProtocolSkill!.Frontmatter["name"]!.ToString());
         names.ShouldBe(["tdd", "explain"], ignoreOrder: true);
     }
 
@@ -31,7 +31,7 @@ public class WhenLoadingTheSkillCatalogue
         var catalogue = SkillCatalogue.Load(folder.Path);
 
         // Assert
-        catalogue.Single().Skill.Id.ShouldBe("skill://developkerr/engineering/tdd/SKILL.md");
+        catalogue.Packages.Single().Skill.Id.ShouldBe("skill://developkerr/engineering/tdd/SKILL.md");
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class WhenLoadingTheSkillCatalogue
         var catalogue = SkillCatalogue.Load(folder.Path);
 
         // Assert
-        catalogue.Count.ShouldBe(1);
+        catalogue.Packages.Count.ShouldBe(1);
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public class WhenLoadingTheSkillCatalogue
         var catalogue = SkillCatalogue.Load(folder.Path);
 
         // Assert
-        var description = catalogue.Single().Skill.ProtocolSkill!.Frontmatter["description"]!.ToString();
+        var description = catalogue.Packages.Single().Skill.ProtocolSkill!.Frontmatter["description"]!.ToString();
         description.ShouldBe("Build behaviour test-first.");
     }
 
@@ -76,7 +76,7 @@ public class WhenLoadingTheSkillCatalogue
         var catalogue = SkillCatalogue.Load(folder.Path);
 
         // Assert
-        var resourceUris = catalogue.Single().Resources.Select(resource => resource.ProtocolResource!.Uri);
+        var resourceUris = catalogue.Packages.Single().Resources.Select(resource => resource.ProtocolResource!.Uri);
         resourceUris.ShouldContain("skill://developkerr/engineering/ui-design/kill-list.md");
     }
 }

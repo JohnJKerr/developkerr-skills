@@ -2,18 +2,40 @@ using ModelContextProtocol.Extensions.Skills;
 
 namespace Api;
 
-public static class SkillCatalogue
+public sealed class SkillCatalogue
 {
     private const string UriRoot = "skill://developkerr";
 
-    public static IReadOnlyList<McpServerSkillPackage> Load(string skillsFolder)
+    private SkillCatalogue(IReadOnlyList<McpServerSkillPackage> packages, IReadOnlyList<CatalogueSkill> skills)
     {
-        return Directory
+        Packages = packages;
+        Skills = skills;
+    }
+
+    public IReadOnlyList<McpServerSkillPackage> Packages { get; }
+
+    public IReadOnlyList<CatalogueSkill> Skills { get; }
+
+    public static SkillCatalogue Load(string skillsFolder)
+    {
+        var packages = new List<McpServerSkillPackage>();
+        var skills = new List<CatalogueSkill>();
+
+        var categoryFolders = Directory
             .EnumerateDirectories(skillsFolder)
             .Where(ContainsSkills)
-            .Order(StringComparer.Ordinal)
-            .SelectMany(LoadCategory)
-            .ToList();
+            .Order(StringComparer.Ordinal);
+
+        foreach (var categoryFolder in categoryFolders)
+        {
+            var categoryPackages = LoadCategory(categoryFolder);
+            var categorySkills = categoryPackages.Select(package => CatalogueSkill.FromPackage(package, categoryFolder));
+
+            packages.AddRange(categoryPackages);
+            skills.AddRange(categorySkills);
+        }
+
+        return new SkillCatalogue(packages, skills);
     }
 
     private static bool ContainsSkills(string folder)
