@@ -14,7 +14,8 @@ builder.Services
     .WithHttpTransport()
     .WithSkillPackages(catalogue.Packages)
     .WithTools<ListSkills>()
-    .WithTools<GetSkill>();
+    .WithTools<GetSkill>()
+    .WithTools<CheckForUpdates>();
 
 var app = builder.Build();
 

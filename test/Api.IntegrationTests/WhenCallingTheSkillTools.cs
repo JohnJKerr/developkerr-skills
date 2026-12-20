@@ -34,6 +34,22 @@ public class WhenCallingTheSkillTools(WebApplicationFactory<Program> factory)
         result.IsError.ShouldNotBe(true);
     }
 
+    [Fact]
+    public async Task Checking_for_updates_succeeds()
+    {
+        // Arrange
+        await using var mcpClient = await ConnectMcpClient();
+        var recordedFiles = new Dictionary<string, string> { ["SKILL.md"] = "outdated" };
+        var recordedSkill = new { name = "tdd", files = recordedFiles };
+        var arguments = new Dictionary<string, object?> { ["skills"] = new[] { recordedSkill } };
+
+        // Act
+        var result = await mcpClient.CallToolAsync("check_for_updates", arguments);
+
+        // Assert
+        result.IsError.ShouldNotBe(true);
+    }
+
     private async Task<McpClient> ConnectMcpClient()
     {
         var httpClient = factory.CreateClient();
