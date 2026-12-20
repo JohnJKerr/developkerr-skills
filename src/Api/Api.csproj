@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The MCP Skills extension is marked experimental in the SDK. -->
+    <NoWarn>$(NoWarn);MCPEXP005</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Skills" Version="2.5.0" />
+  </ItemGroup>
+
+  <!-- Ships every <category>/<skill> folder in the repository with the server, so new skills need no change here. -->
+  <Target Name="IncludeSkills" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <RepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '..'))</RepositoryRoot>
+    </PropertyGroup>
+    <ItemGroup>
+      <SkillEntrypoint Include="$(RepositoryRoot)*/*/SKILL.md" />
+    </ItemGroup>
+    <PropertyGroup>
+      <SkillFilePatterns>@(SkillEntrypoint->'%(RootDir)%(Directory)**/*')</SkillFilePatterns>
+    </PropertyGroup>
+    <ItemGroup>
+      <SkillFile Include="$(SkillFilePatterns)" />
+      <Content Include="@(SkillFile)"
+               TargetPath="skills/$([MSBuild]::MakeRelative('$(RepositoryRoot)', '%(FullPath)'))"
+               CopyToOutputDirectory="PreserveNewest"
+               CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

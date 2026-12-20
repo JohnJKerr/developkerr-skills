@@ -1,0 +1,78 @@
+name: Test and Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test developkerr-skills.slnx
+
+  image:
+    name: Build and smoke-test image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build image
+        run: docker build --tag developkerr-mcp .
+
+      - name: Start container
+        run: docker run --detach --name developkerr-mcp --publish 8080:8080 developkerr-mcp
+
+      - name: Check every skill is served
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --retry 10 --retry-delay 1 --retry-all-errors \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json, text/event-stream' \
+            --header 'MCP-Protocol-Version: 2026-07-28' \
+            --header 'Mcp-Method: skills/list' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"skills/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"ci","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}' \
+            --output response.txt \
+            http://localhost:8080/mcp
+
+          expected=$(ls -d */*/SKILL.md | wc -l)
+          served=$(sed -n 's/^data: //p' response.txt | jq '.result.skills | length')
+          echo "Serving $served of $expected skills"
+          test "$served" -eq "$expected"
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs developkerr-mcp
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [test, image]
+    if: github.event_name == 'push'
+
+    steps:
+      - name: Trigger Coolify deployment
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+        run: >-
+          curl --fail-with-body --silent --show-error
+          --request POST "$COOLIFY_WEBHOOK"
+          --header "Authorization: Bearer $COOLIFY_TOKEN"
