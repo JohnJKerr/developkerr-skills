@@ -62,9 +62,13 @@ public class CheckForUpdates(SkillCatalogue catalogue)
 
     private static List<string> FindChangedFiles(CatalogueSkill skill, RecordedSkill recordedSkill)
     {
+        var currentPaths = skill.Files.Select(file => file.Path).ToHashSet();
+        var removedPaths = recordedSkill.Files.Keys.Where(path => !currentPaths.Contains(path));
+
         return skill.Files
             .Where(file => recordedSkill.Files.GetValueOrDefault(file.Path) != file.Fingerprint)
             .Select(file => file.Path)
+            .Concat(removedPaths)
             .ToList();
     }
 }

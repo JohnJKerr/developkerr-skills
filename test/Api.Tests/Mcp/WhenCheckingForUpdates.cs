@@ -45,6 +45,25 @@ public class WhenCheckingForUpdates
         Describe(updates.Changed).ShouldBe(["ui-design: kill-list.md"]);
     }
 
+    [Fact]
+    public void Files_no_longer_in_a_skill_are_changes_to_it()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "tdd");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var recordedFiles = CurrentFiles(catalogue, "tdd");
+        recordedFiles["examples.md"] = "removed";
+        var recordedSkill = new RecordedSkill("tdd", recordedFiles);
+
+        // Act
+        var updates = tool.Execute([recordedSkill]);
+
+        // Assert
+        Describe(updates.Changed).ShouldBe(["tdd: examples.md"]);
+    }
+
     private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
     {
         return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");
