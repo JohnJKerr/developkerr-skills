@@ -1,4 +1,5 @@
 using Api;
+using Api.Mcp;
 using ModelContextProtocol.Extensions.Skills;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +12,8 @@ builder.Services.AddSingleton(catalogue);
 builder.Services
     .AddMcpServer(options => options.ServerInfo = new() { Name = "developkerr", Version = "1.0.0" })
     .WithHttpTransport()
-    .WithSkillPackages(catalogue.Packages);
+    .WithSkillPackages(catalogue.Packages)
+    .WithTools<ListSkills>();
 
 var app = builder.Build();
 

@@ -64,7 +64,11 @@ The server in `src/Api` exposes every skill in this repository through the [MCP 
 claude mcp add --transport http developkerr https://mcp.developkerr.com/mcp
 ```
 
-Skills then appear as `developkerr:<skill>`, for example `/developkerr:tdd`. Clients without MCP skills support, including `claude -p` and the Claude Agent SDK, need a manual installation.
+Skills then appear as `developkerr:<skill>`, for example `/developkerr:tdd`. Clients without MCP skills support, including `claude -p` and the Claude Agent SDK, can use the server's tools instead:
+
+| Tool | Purpose |
+| --- | --- |
+| `list_skills` | List every skill with its category, description and file fingerprints (SHA-256). |
 
 To run the server locally with the .NET 10 SDK, then connect to `http://localhost:5000/mcp`:
 
