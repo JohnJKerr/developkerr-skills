@@ -64,6 +64,24 @@ public class WhenCheckingForUpdates
         Describe(updates.Changed).ShouldBe(["tdd: examples.md"]);
     }
 
+    [Fact]
+    public void Recorded_skills_that_are_not_in_the_catalogue_are_unrecognised()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "tdd");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var currentSkill = new RecordedSkill("tdd", CurrentFiles(catalogue, "tdd"));
+        var otherSkill = new RecordedSkill("my-old-skill", new Dictionary<string, string>());
+
+        // Act
+        var updates = tool.Execute([currentSkill, otherSkill]);
+
+        // Assert
+        updates.Unrecognised.ShouldBe(["my-old-skill"]);
+    }
+
     private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
     {
         return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");

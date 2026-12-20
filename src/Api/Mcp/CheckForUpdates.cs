@@ -25,7 +25,9 @@ public class CheckForUpdates(SkillCatalogue catalogue)
 
         var changed = FindChanged(skills);
 
-        return new SkillUpdates(missing, changed, []);
+        var unrecognised = FindUnrecognised(skills);
+
+        return new SkillUpdates(missing, changed, unrecognised);
     }
 
     private List<MissingSkill> FindMissing(IReadOnlyList<RecordedSkill> recordedSkills)
@@ -58,6 +60,16 @@ public class CheckForUpdates(SkillCatalogue catalogue)
         }
 
         return changedSkills;
+    }
+
+    private List<string> FindUnrecognised(IReadOnlyList<RecordedSkill> recordedSkills)
+    {
+        var currentNames = catalogue.Skills.Select(skill => skill.Name).ToHashSet();
+
+        return recordedSkills
+            .Select(skill => skill.Name)
+            .Where(name => !currentNames.Contains(name))
+            .ToList();
     }
 
     private static List<string> FindChangedFiles(CatalogueSkill skill, RecordedSkill recordedSkill)
