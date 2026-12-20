@@ -74,6 +74,8 @@ dotnet run --project src/Api --urls http://localhost:5000
 
 Skills are packaged when the server is built, so rebuild and restart it after editing one. Any `<category>/<skill>/SKILL.md` is picked up automatically.
 
+See [hosting](docs/hosting.md) for how the server is built and deployed.
+
 ### Install manually
 
 Each skill has a `SKILL.md` entrypoint with its name, description, and instructions. Supporting resources are included only where useful. Use the installation and invocation mechanism supported by your agent.
