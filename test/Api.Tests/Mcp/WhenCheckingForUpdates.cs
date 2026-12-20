@@ -23,6 +23,33 @@ public class WhenCheckingForUpdates
         updates.Missing.ShouldBe([new MissingSkill("explain", "Explain a concept.")]);
     }
 
+    [Fact]
+    public void Files_with_a_different_fingerprint_are_changes_to_their_skill()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "tdd")
+            .WithSkill("engineering", "ui-design")
+            .WithFile("engineering/ui-design/kill-list.md", "hello");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var outdatedFiles = CurrentFiles(catalogue, "ui-design");
+        outdatedFiles["kill-list.md"] = "outdated";
+        var currentSkill = new RecordedSkill("tdd", CurrentFiles(catalogue, "tdd"));
+        var outdatedSkill = new RecordedSkill("ui-design", outdatedFiles);
+
+        // Act
+        var updates = tool.Execute([currentSkill, outdatedSkill]);
+
+        // Assert
+        Describe(updates.Changed).ShouldBe(["ui-design: kill-list.md"]);
+    }
+
+    private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
+    {
+        return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");
+    }
+
     private static Dictionary<string, string> CurrentFiles(SkillCatalogue catalogue, string name)
     {
         var skill = catalogue.Skills.Single(skill => skill.Name == name);

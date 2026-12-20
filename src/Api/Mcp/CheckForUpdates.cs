@@ -23,7 +23,9 @@ public class CheckForUpdates(SkillCatalogue catalogue)
     {
         var missing = FindMissing(skills);
 
-        return new SkillUpdates(missing, [], []);
+        var changed = FindChanged(skills);
+
+        return new SkillUpdates(missing, changed, []);
     }
 
     private List<MissingSkill> FindMissing(IReadOnlyList<RecordedSkill> recordedSkills)
@@ -33,6 +35,36 @@ public class CheckForUpdates(SkillCatalogue catalogue)
         return catalogue.Skills
             .Where(skill => !recordedNames.Contains(skill.Name))
             .Select(skill => new MissingSkill(skill.Name, skill.Description))
+            .ToList();
+    }
+
+    private List<ChangedSkill> FindChanged(IReadOnlyList<RecordedSkill> recordedSkills)
+    {
+        var changedSkills = new List<ChangedSkill>();
+
+        foreach (var recordedSkill in recordedSkills)
+        {
+            var skill = catalogue.Skills.SingleOrDefault(skill => skill.Name == recordedSkill.Name);
+            if (skill is null)
+            {
+                continue;
+            }
+
+            var changedFiles = FindChangedFiles(skill, recordedSkill);
+            if (changedFiles.Count > 0)
+            {
+                changedSkills.Add(new ChangedSkill(skill.Name, changedFiles));
+            }
+        }
+
+        return changedSkills;
+    }
+
+    private static List<string> FindChangedFiles(CatalogueSkill skill, RecordedSkill recordedSkill)
+    {
+        return skill.Files
+            .Where(file => recordedSkill.Files.GetValueOrDefault(file.Path) != file.Fingerprint)
+            .Select(file => file.Path)
             .ToList();
     }
 }
