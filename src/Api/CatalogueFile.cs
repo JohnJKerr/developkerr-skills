@@ -14,4 +14,9 @@ public sealed record CatalogueFile(string Path, string Fingerprint, string Conte
 
         return new CatalogueFile(path, fingerprint, content);
     }
+
+    public bool Matches(string? recordedFingerprint)
+    {
+        return string.Equals(recordedFingerprint, Fingerprint, StringComparison.OrdinalIgnoreCase);
+    }
 }

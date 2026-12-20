@@ -78,7 +78,7 @@ public class CheckForUpdates(SkillCatalogue catalogue)
         var removedPaths = recordedSkill.Files.Keys.Where(path => !currentPaths.Contains(path));
 
         return skill.Files
-            .Where(file => recordedSkill.Files.GetValueOrDefault(file.Path) != file.Fingerprint)
+            .Where(file => !file.Matches(recordedSkill.Files.GetValueOrDefault(file.Path)))
             .Select(file => file.Path)
             .Concat(removedPaths)
             .ToList();

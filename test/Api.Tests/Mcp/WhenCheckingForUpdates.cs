@@ -82,6 +82,25 @@ public class WhenCheckingForUpdates
         updates.Unrecognised.ShouldBe(["my-old-skill"]);
     }
 
+    [Fact]
+    public void Uppercase_fingerprints_match()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "tdd");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var uppercaseFiles = CurrentFiles(catalogue, "tdd")
+            .ToDictionary(file => file.Key, file => file.Value.ToUpperInvariant());
+        var recordedSkill = new RecordedSkill("tdd", uppercaseFiles);
+
+        // Act
+        var updates = tool.Execute([recordedSkill]);
+
+        // Assert
+        updates.Changed.ShouldBeEmpty();
+    }
+
     private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
     {
         return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");
