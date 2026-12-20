@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using ModelContextProtocol.Extensions.Skills;
 
 namespace Api;
@@ -17,6 +19,18 @@ public sealed record CatalogueFile(string Path, string Fingerprint, string Conte
 
     public bool Matches(string? recordedFingerprint)
     {
-        return string.Equals(recordedFingerprint, Fingerprint, StringComparison.OrdinalIgnoreCase);
+        var unixContent = Content.ReplaceLineEndings("\n");
+        var windowsContent = Content.ReplaceLineEndings("\r\n");
+        string[] acceptedFingerprints = [Fingerprint, FingerprintOf(unixContent), FingerprintOf(windowsContent)];
+
+        return acceptedFingerprints.Contains(recordedFingerprint, StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static string FingerprintOf(string content)
+    {
+        var bytes = Encoding.UTF8.GetBytes(content);
+        var hash = SHA256.HashData(bytes);
+
+        return Convert.ToHexStringLower(hash);
     }
 }

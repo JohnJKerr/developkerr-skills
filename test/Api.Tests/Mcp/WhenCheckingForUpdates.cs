@@ -101,6 +101,26 @@ public class WhenCheckingForUpdates
         updates.Changed.ShouldBeEmpty();
     }
 
+    [Fact]
+    public void Copies_with_windows_line_endings_match()
+    {
+        // Arrange
+        using var folder = new GivenASkillsFolder()
+            .WithSkill("engineering", "ui-design")
+            .WithFile("engineering/ui-design/kill-list.md", "one\ntwo\n");
+        var catalogue = SkillCatalogue.Load(folder.Path);
+        var tool = new CheckForUpdates(catalogue);
+        var windowsFiles = CurrentFiles(catalogue, "ui-design");
+        windowsFiles["kill-list.md"] = "6f4792b265fe72790b344fd3ef5294701d9d087bed9fce815c0f4bbad6d2ed87";
+        var recordedSkill = new RecordedSkill("ui-design", windowsFiles);
+
+        // Act
+        var updates = tool.Execute([recordedSkill]);
+
+        // Assert
+        updates.Changed.ShouldBeEmpty();
+    }
+
     private static IEnumerable<string> Describe(IEnumerable<ChangedSkill> changedSkills)
     {
         return changedSkills.Select(skill => $"{skill.Name}: {string.Join(", ", skill.Files)}");
