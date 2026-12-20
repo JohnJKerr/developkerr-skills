@@ -54,6 +54,28 @@ Acceptance criteria and validation are used where they provide a meaningful chec
 
 ## Using skills
 
+Connect to the MCP server to get every skill at once, or install individual skills manually.
+
+### Connect over MCP
+
+The server in `src/Api` exposes every skill in this repository through the [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). It will be hosted at `https://mcp.developkerr.com/mcp`, with no sign-in. Once it is live, add it to Claude Code (v2.1.331 or later) with:
+
+```shell
+claude mcp add --transport http developkerr https://mcp.developkerr.com/mcp
+```
+
+Skills then appear as `developkerr:<skill>`, for example `/developkerr:tdd`. Clients without MCP skills support, including `claude -p` and the Claude Agent SDK, need a manual installation.
+
+To run the server locally with the .NET 10 SDK, then connect to `http://localhost:5000/mcp`:
+
+```shell
+dotnet run --project src/Api --urls http://localhost:5000
+```
+
+Skills are packaged when the server is built, so rebuild and restart it after editing one. Any `<category>/<skill>/SKILL.md` is picked up automatically.
+
+### Install manually
+
 Each skill has a `SKILL.md` entrypoint with its name, description, and instructions. Supporting resources are included only where useful. Use the installation and invocation mechanism supported by your agent.
 
 For Codex, link each individual skill directory into `$CODEX_HOME/skills/`, or `~/.codex/skills/` when `CODEX_HOME` is unset. Name each link after the skill, without the category directory. Link individual skills rather than replacing the whole skills directory, which may contain other installations.
