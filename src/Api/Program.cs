@@ -13,7 +13,8 @@ builder.Services
     .AddMcpServer(options => options.ServerInfo = new() { Name = "developkerr", Version = "1.0.0" })
     .WithHttpTransport()
     .WithSkillPackages(catalogue.Packages)
-    .WithTools<ListSkills>();
+    .WithTools<ListSkills>()
+    .WithTools<GetSkill>();
 
 var app = builder.Build();
 

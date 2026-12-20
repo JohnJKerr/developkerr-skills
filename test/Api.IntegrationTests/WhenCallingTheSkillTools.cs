@@ -20,6 +20,20 @@ public class WhenCallingTheSkillTools(WebApplicationFactory<Program> factory)
         result.IsError.ShouldNotBe(true);
     }
 
+    [Fact]
+    public async Task Getting_a_skill_succeeds()
+    {
+        // Arrange
+        await using var mcpClient = await ConnectMcpClient();
+        var arguments = new Dictionary<string, object?> { ["name"] = "tdd" };
+
+        // Act
+        var result = await mcpClient.CallToolAsync("get_skill", arguments);
+
+        // Assert
+        result.IsError.ShouldNotBe(true);
+    }
+
     private async Task<McpClient> ConnectMcpClient()
     {
         var httpClient = factory.CreateClient();

@@ -69,6 +69,7 @@ Skills then appear as `developkerr:<skill>`, for example `/developkerr:tdd`. Cli
 | Tool | Purpose |
 | --- | --- |
 | `list_skills` | List every skill with its category, description and file fingerprints (SHA-256). |
+| `get_skill` | Get a skill's instructions and supporting files by name. |
 
 To run the server locally with the .NET 10 SDK, then connect to `http://localhost:5000/mcp`:
 
