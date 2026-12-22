@@ -58,7 +58,7 @@ Connect to the MCP server to get every skill at once, or install individual skil
 
 ### Connect over MCP
 
-The server in `src/Api` exposes every skill in this repository through the [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). It will be hosted at `https://mcp.developkerr.com/mcp`, with no sign-in. Once it is live, add it to Claude Code (v2.1.331 or later) with:
+The server in `src/Api` exposes every skill in this repository through the [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). It is live at `https://mcp.developkerr.com/mcp`, with no sign-in. Add it to Claude Code (v2.1.331 or later) with:
 
 ```shell
 claude mcp add --transport http developkerr https://mcp.developkerr.com/mcp
