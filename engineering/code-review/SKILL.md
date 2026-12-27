@@ -62,6 +62,8 @@ Explicitly identify new conventions and departures from established patterns. Ev
 
 Check each new dependency for necessity: could the existing platform or a simpler implementation satisfy the actual need? Consider its maintenance and relevant security implications. Use authoritative current evidence before asserting a specific vulnerability; do not infer safety or danger from a package name alone.
 
+Apply the `security-review` skill on every review, covering only the checks relevant to the change. Its repository source is [../security-review/SKILL.md](../security-review/SKILL.md); installed agents may need it installed separately. Fold its findings into this one review rather than presenting a second report. Classify critical, high and medium findings as Must fix, and low hardening items as Should fix or Follow-ups.
+
 Inspect for exposed tokens, credentials and secrets, and for relevant authentication, authorisation, data isolation and unsafe input or output handling. Do not reproduce a secret's value in findings, tool output or published comments. Identify the location and credential type without exposing the value; where exposure is confirmed, explain the need to revoke or rotate it rather than treating deletion alone as sufficient. Do not perform credential changes without authorisation.
 
 ## Preferred engineering conventions
@@ -102,8 +104,8 @@ Review UI states and relevant Storybook coverage. The user's front-end approach 
 
 ## Classify actionable findings
 
-- **Must fix:** A concrete issue that would break production, cause performance problems or expose a security risk. Explain the evidence, conditions and impact.
-- **Should fix:** Other readability, design, convention, dependency, test-quality or maintainability issues with a concrete cost and a proportionate correction.
+- **Must fix:** A concrete issue that would break production, cause performance problems or expose a critical, high or medium security risk. Explain the evidence, conditions and impact.
+- **Should fix:** Low-severity security hardening, and other readability, design, convention, dependency, test-quality or maintainability issues with a concrete cost and a proportionate correction.
 - **Follow-ups:** Out-of-scope problems and remedies too large for this change. One line each; they are not requested in this change.
 
 Every finding is Must fix or Should fix; there is no nit tier. Do not inflate severity to force attention or manufacture findings. If a concern remains uncertain, investigate where practical or present the specific open question as such. Keep positive observations and justified new conventions separate from defects.
