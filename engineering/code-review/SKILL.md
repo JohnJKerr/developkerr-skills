@@ -23,7 +23,7 @@ A review serves the change's purpose. Each finding names a concrete cost: a defe
 
 - **Scope:** findings address code the change adds or alters and the consequences it creates. Problems the change merely sits beside go in a short follow-ups list, one line each. For a codebase review, the agreed area is the scope.
 - **Size:** prefer corrections that delete, inline or rearrange code. When the only correction would substantially grow the change (a new abstraction, a refactor beyond the touched code, new infrastructure, or tests for behaviour the change did not touch), record it as a follow-up. A Must fix defect remains a finding: propose the minimal fix and list any larger remedy as a follow-up.
-- **Taste:** leave settled taste alone. Where reasonable engineers could choose either way and no documented convention decides (alternative names, member ordering, equivalent syntax, formatting that tooling owns), stay silent. Raise one only when it materially costs comprehension.
+- **Taste:** leave settled taste alone. Where reasonable engineers could choose either way and no documented convention decides (alternative names within the domain's language, member ordering, equivalent syntax, formatting that tooling owns), stay silent. Raise one only when it materially costs comprehension. An abstraction named outside the domain's language breaches a documented convention, so it is not taste.
 - **Volume:** report a repeated pattern once, listing its locations. A short review of findings that matter beats a long one.
 
 ## General review principles
@@ -71,6 +71,8 @@ Inspect for exposed tokens, credentials and secrets, and for relevant authentica
 ### Back end and domain
 
 Apply the user's DDD conventions even when the code currently works: business rules belong in Domain, aggregate roots protect invariants, and project dependencies point inward. Confirmed aggregate boundaries should not be bypassed by controller, handler or persistence code.
+
+Flag new or renamed types and abstractions whose names use a generic technical label instead of the domain's own term; apply [DDD's naming conventions](../ddd/SKILL.md#establish-the-language-and-boundaries). Classify these as Should fix. Where external consumers, configuration or stored data already depend on the name, raise it as a question for the user rather than requesting a rename. List renames of untouched existing code as follow-ups.
 
 For .NET nullable properties, parameters and return types, check that absence has a valid domain or contract meaning. Flag nullable additions used only to avoid updating constructors, callers or existing data; apply [DDD's non-nullable conventions](../ddd/SKILL.md#prefer-non-nullable-types), including focused larger refactors for required values.
 
