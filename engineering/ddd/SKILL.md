@@ -13,6 +13,8 @@ Keep business rules in the domain model and express them in the language of the 
 
 Read the relevant code, requirements, tests and existing domain terminology. Use the same business terms in conversations, code, tests and concise documentation. Resolve ambiguous terms with the user rather than inventing generic names that conceal the uncertainty. Distinct bounded contexts may give the same term different meanings; keep their models separate and translate at their boundaries where needed. Do not introduce services or projects merely to represent hypothetical contexts.
 
+Name every abstraction you introduce or rename, including interfaces, services, repositories, handlers and documents, after the domain concept it represents. A technical suffix is fine when it qualifies a domain term: prefer `AccountRepository` over `DataRepository`. If no domain term fits, ask the user instead of inventing a technical name. Keep names that external consumers, configuration or stored data depend on unless the user agrees to change them.
+
 Before establishing or changing aggregate boundaries, present a small domain sketch covering:
 
 - Relevant business terms and their meanings.
@@ -27,14 +29,18 @@ Wait for the user's confirmation before coding those boundaries. Reuse explicit 
 An aggregate root owns a consistency boundary and enforces its invariants through behaviour methods. Callers ask it to perform domain actions, rather than setting properties and reconstructing its rules elsewhere. For example, prefer `account.AddUser(...)` over an application service directly modifying an account's user collection.
 
 - Keep business rules in Domain, including when application orchestration initially lives in a controller.
+- Move behaviour that mostly uses another object's data onto the object that receives the action: adding a user to an account belongs on the account. Inlining a previously extracted method or variable is a normal refactoring step when it makes the next move clearer.
 - Expose only the public behaviour needed by callers. Keep supporting domain logic internal or private as appropriate; do not make internals public for tests.
-- Protect child entities and mutable collections from external mutation that bypasses the root. Read access must not leak a mutable backdoor.
+- Protect child entities and mutable collections from external mutation that bypasses the root. Read access must not leak a mutable backdoor. In .NET, expose owned collections as `IReadOnlyCollection<T>` through `AsReadOnly()`; callers can cast a list returned as `IEnumerable<T>` back to `List<T>` and mutate it. If MongoDB mapping makes this awkward, check with the user rather than exposing the collection or writing obscure mapping.
+- Take values fixed at creation through the constructor. Behaviour methods alongside public setters do not encapsulate a model; make each setter private once only the type itself uses it.
 - Reference other aggregates by identity rather than retaining mutable object graphs across roots.
 - Use entities where identity matters and immutable value objects where equality is defined by values.
 - Provide a repository per aggregate root, rather than one per owned child entity. Repository operations should express domain needs without exposing database query internals.
 - Prefer composition over inheritance. Extract abstractions when a demonstrated need justifies them; avoid generic repositories, base entities or service frameworks introduced speculatively.
 
 Keep aggregates focused on the invariants they actually own. Do not make an aggregate large merely because objects are related in storage.
+
+When an aggregate can be written concurrently, decide how a collision is caught and handled: for example, a bounded retry, an error the caller can act on, or a model that avoids the conflict. Do not let one write silently overwrite another.
 
 ### Make modules deep
 
@@ -54,7 +60,7 @@ Keep storage sessions, transaction mechanics and other infrastructure outside Do
 
 ### Introduce events for an actual need
 
-Introduce domain events only when a concrete side effect or cross-aggregate workflow warrants them. Express an event as an immutable fact in the domain's language. Keep knowledge of subscribers and delivery infrastructure outside the aggregate.
+Introduce domain events only when a concrete side effect or cross-aggregate workflow warrants them. Express an event as an immutable fact in the domain's language. Name it for the fact its receivers care about, not an internal step of the aggregate that raised it: prefer `UserJoinedAccount` over `InvitationStatusUpdated`. Keep knowledge of subscribers and delivery infrastructure outside the aggregate.
 
 Decide dispatch timing, persistence ordering and failure handling for the actual use case. Do not introduce an event bus, outbox or other event infrastructure speculatively, and do not assume an event automatically provides a unit of work across aggregates.
 
@@ -84,6 +90,8 @@ Resolving from the container is limited to composition: registration factory del
 
 ### Report expected rule failures
 
+Check for malformed or missing input at the API edge. Keep rules that depend on current state in domain behaviour, not in validation frameworks or attributes.
+
 Use FluentResults for expected business-rule failures so the rest of the platform can identify why an operation failed. Follow the project's established result and error conventions. Do not reduce distinct business failures to an unexplained boolean or invent a large error taxonomy without need.
 
 Map domain results to HTTP responses in the API layer. Keep HTTP status codes and controller concerns out of the domain model. Distinguish expected domain rejection from unexpected infrastructure or programming failures rather than disguising every failure as a business-rule result.
@@ -103,6 +111,6 @@ These exceptions do not permit database access inside Domain or public mutation 
 
 Apply the repository's TDD conventions to back-end behaviour: agree the public test seams before writing tests, then use strict red-green-refactor. The aggregate sketch and test seams answer different questions; they can be confirmed together when useful. Consult the `tdd` skill when available. Its repository source is [../tdd/SKILL.md](../tdd/SKILL.md); installed agents may need that skill installed separately.
 
-Review the result against the agreed sketch: business rules remain in Domain, roots protect their invariants, modules hide their rules behind narrow interfaces with no lingering old paths, dependencies point inward, and persistence does not bypass the model. Check any concrete cross-aggregate consistency requirement through the relevant behaviour and integration coverage. Use proportionate review rather than imposing an unrelated checklist on every change.
+Review the result against the agreed sketch: new and renamed abstractions use the domain's language, business rules remain in Domain, roots protect their invariants, modules hide their rules behind narrow interfaces with no lingering old paths, dependencies point inward, and persistence does not bypass the model. Check any concrete cross-aggregate consistency requirement through the relevant behaviour and integration coverage. Use proportionate review rather than imposing an unrelated checklist on every change.
 
 Finish with a concise explanation of the model decisions, behaviour changed and checks actually performed. Highlight material unresolved domain questions or consistency limitations.
