@@ -17,7 +17,7 @@ Establish the audience, purpose and intended destination from context. Ask only 
 
 Build each claim on something John said or did, or a verified external source where appropriate. A commit can establish an implementation change, but does not by itself establish John's motive, a released feature or a working user experience. Verify factual claims and feature status against relevant evidence. Never present a feature still in development as working.
 
-Do not invent personal anecdotes, numbers, examples, quotes, benchmarks or sources. When material would need inventing, leave a specific placeholder such as `[John: real example of …]`. For an unverifiable statistic, omit the number and record the omission in the draft header. Distinguish uncertainty from established facts.
+Do not invent personal anecdotes, numbers, examples, quotes, benchmarks or sources. When material would need inventing, leave a specific placeholder such as `[John: real example of …]`. For an unverifiable statistic, omit the number and record the omission in the draft header. Distinguish uncertainty from established facts. This applies to rewrites too. Labelling a new example hypothetical doesn't give you permission to invent it. Use an existing example, ask John for one or leave a placeholder.
 
 ## Agree the angle before drafting
 
@@ -38,11 +38,18 @@ Use mostly medium-to-long conversational sentences, with an occasional short sen
 
 Keep John's phrasing where it works. Allow light self-deprecation and show understanding towards people he disagrees with; never mock them. Avoid corporate authority, borrowed certainty and exaggerated promises.
 
-Close with a grounded personal takeaway and a specific invitation appropriate to the piece, such as “Drop me a message, especially if you think I've got this wrong”. Avoid generic engagement bait. Make the call to action the link text itself, such as “join the waitlist”; never use “click here” or “see the link below”.
+Finish when the reader has the decision, useful next step or unresolved question. An invitation is optional. If John wants a response, ask the specific question directly. A working example, install command or product link may already give the reader everything they need. Make the call to action the link text itself, such as “join the waitlist”; never use “click here” or “see the link below”.
 
 ## Review and revise
 
-Read [kill-list.md](kill-list.md) on every drafting, review and revision pass. When drafting, also read [voice-samples.md](voice-samples.md) alongside it. Use the samples to calibrate voice: they are examples to learn rhythm from, not text to copy, and not facts to reuse in a new piece. Apply the kill list's word, pattern and factual checks to the whole piece, including titles and metadata. Then reread the prose as if saying it aloud, rewriting anything John would not say in conversation. Do not treat a clean word scan as proof that the voice is right.
+Read [kill-list.md](kill-list.md) on every drafting, review and revision pass. When drafting or reviewing long-form prose, also read [voice-samples.md](voice-samples.md) alongside it. Use the samples to calibrate voice: they are examples to learn rhythm from, not text to copy, and not facts to reuse in a new piece. Apply the kill list's word, pattern and factual checks to the whole piece, including titles and metadata. Then reread the prose as if saying it aloud, rewriting anything John would not say in conversation. Do not treat a clean word scan as proof that the voice is right.
+
+Before returning long-form work:
+
+- Find the passage that could only have come from John. Try moving it ahead of the general argument. In a tutorial, keep an immediately useful fix easy to find.
+- Read each heading with the sentences either side of it. Try cutting the preview, then the explanation after each example. Restore anything that adds a decision, consequence, useful instruction or necessary limit. Give an objection space when it changes the advice.
+- Check what each example or number actually establishes. If a revision changes the conclusion, revisit the title, description, opening, headings and close for the old claim. Flag conflicting descriptions of the same feature across related posts.
+- When available, compare the opening and ending with a few recent posts and the closest related piece. Look for recycled setups, slogans and requests for feedback. Keep useful series conventions. Give a returning idea a new example or link back.
 
 When reviewing John's own long-form copy or responding to his edits:
 
