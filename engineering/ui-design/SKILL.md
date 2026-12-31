@@ -21,11 +21,19 @@ Treat framework and component-library styles as starting points. Use the project
 
 Decide what users need to understand or do first. Give that content and action clear priority; reduce competing headings, badges, metrics and calls to action. Use meaningful grouping, whitespace and a readable type scale to make relationships apparent.
 
-Show essential information where it is needed. Move genuinely secondary detail into contextual or progressive disclosure without hiding information users need to compare, decide or complete a task. Avoid making every item a card: headings, lists, tables, dividers and unboxed content often express relationships more clearly.
+Show essential information where it is needed. Move genuinely secondary detail out of the main flow without hiding information users need to compare, decide or complete a task. Avoid making every item a card: headings, lists, tables, dividers and unboxed content often express relationships more clearly.
 
 Match density to the task. An operational table may need many visible records; a first-use screen may need very little. Reduce visual noise before removing useful data. Generous spacing should clarify grouping, not scatter related information across an unnecessarily long page.
 
 Let content determine section structure and length. Keep alignment and spacing coherent without forcing identical section rhythms, equal-length copy, three-item groups or perfect symmetry. Do not impose asymmetry as a replacement formula.
+
+## Keep extra information out of the page flow
+
+Present supplementary information, such as explanations, help text, how-it-works notes and caveats, in a tooltip or popover anchored to an info icon or the relevant control. It must overlay the page without shifting the layout.
+
+Do not expand it inline, repeat it in always-visible helper paragraphs, or use disclosure widgets that reflow content, such as `details`/`summary` or accordions. Inline explanatory content is the exception, only when the person requesting the design explicitly asks for it.
+
+Keep the tooltip or popover accessible: give it a keyboard-focusable trigger with an accessible name, show it on hover and focus, dismiss it with Escape, and open it on tap so it is readable on touch.
 
 ## Use credible content
 
