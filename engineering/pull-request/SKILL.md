@@ -31,6 +31,7 @@ Cover the following information, adapting the layout and combining related point
 - **Change and decisions:** What the PR accomplishes and why the pertinent choices were made.
 - **Pattern departures:** Identify and explain departures. Explicitly state when none were identified.
 - **New abstractions:** Name each new abstraction and why it is needed. Explicitly state when none were introduced.
+- **New dependencies:** Where any were added, name each one and justify it against [Delivery's dependency rule](../delivery/SKILL.md#keep-dependencies-minimal).
 - **Blast radius:** Describe the meaningful effects on behaviour, components and consumers, including compatibility, data or deployment implications where relevant. Avoid replacing this with a list of changed filenames.
 - **Task criteria:** Include a checklist against the agreed criteria. Check only items supported by the work and evidence. Leave incomplete or unverified items unchecked and explain the gap. If no criteria were agreed, state that rather than manufacturing a checklist.
 - **Validation:** Briefly summarise checks actually performed, their results and material limitations. Distinguish automated evidence from manual review or assumptions.

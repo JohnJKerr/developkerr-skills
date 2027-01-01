@@ -57,6 +57,8 @@ Follow the project's existing query-key, mutation and cache-update conventions. 
 
 Use DaisyUI components and Tailwind styling consistently with the existing UI. Preserve established visual patterns while keeping component responsibilities clear. Put supplementary information in tooltips or popovers rather than inline; see [`ui-design`](../ui-design/SKILL.md#keep-extra-information-out-of-the-page-flow).
 
+Use the existing UI library's component first. Where it falls short, build a small self-contained component in the project rather than pull in a library. For example, if DaisyUI's tooltip does not meet the need, write a `Tooltip` component instead of adding `@floating-ui/react`. See [Delivery's dependency rule](../delivery/SKILL.md#keep-dependencies-minimal).
+
 #### Conditional rendering
 
 Render optional JSX with a named boolean and `&&`. Avoid ternaries that return `null`.

@@ -25,6 +25,12 @@ Each slice must leave the system working without relying on unfinished follow-up
 - Follow the relevant TDD, DDD and front-end conventions. A test cycle is a unit of development within a slice; several successful cycles do not establish that the overall changeset remains focused.
 - Check the accumulating diff and blast radius as you learn. Passing tests establish evidence about behaviour, not permission to expand scope.
 
+### Keep dependencies minimal
+
+In back-end and front-end work, do not add a dependency unless it is genuinely necessary and will be reused across the project. Prefer what the project or its existing libraries already provide, then a small in-house implementation. A package already being installed transitively does not justify adding it directly.
+
+If a new dependency still seems warranted, explain why and ask the user before adding it. Record the justification in the PR.
+
 ## Stop when a separate concern emerges
 
 When a prerequisite or expanding blast radius materially changes the slice's agreed purpose or scope, stop and hand control back. Necessary edits across the reach of an agreed, focused refactor do not by themselves constitute scope expansion. This rule applies when a separate concern emerges, including discovering that a feature requires a model replacement, migration or broader refactor with its own consequences. Do not keep widening the change merely to make affected callers compile or tests pass.

@@ -60,7 +60,7 @@ Explicitly identify new conventions and departures from established patterns. Ev
 
 ### Dependencies and security
 
-Check each new dependency for necessity: could the existing platform or a simpler implementation satisfy the actual need? Consider its maintenance and relevant security implications. Use authoritative current evidence before asserting a specific vulnerability; do not infer safety or danger from a package name alone.
+Check each new dependency for necessity: could the existing platform or a simpler implementation satisfy the actual need? Flag any added without a stated justification covering why it is necessary, where it will be reused and why existing libraries or a small in-house implementation fall short; apply [Delivery's dependency rule](../delivery/SKILL.md#keep-dependencies-minimal). Consider its maintenance and relevant security implications. Use authoritative current evidence before asserting a specific vulnerability; do not infer safety or danger from a package name alone.
 
 Apply the `security-review` skill on every review, covering only the checks relevant to the change. Its repository source is [../security-review/SKILL.md](../security-review/SKILL.md); installed agents may need it installed separately. Fold its findings into this one review rather than presenting a second report. Classify critical, high and medium findings as Must fix, and low hardening items as Should fix or Follow-ups.
 
