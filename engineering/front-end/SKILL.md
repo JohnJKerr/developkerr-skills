@@ -55,7 +55,7 @@ A component with a data dependency can call the project's React Query hook direc
 
 Follow the project's existing query-key, mutation and cache-update conventions. Account for the relevant UI changes after a mutation using the query mechanisms appropriate to that project. Do not add a parallel state or data-fetching framework without a demonstrated need and discussion.
 
-Use DaisyUI components and Tailwind styling consistently with the existing UI. Preserve established visual patterns while keeping component responsibilities clear.
+Use DaisyUI components and Tailwind styling consistently with the existing UI. Preserve established visual patterns while keeping component responsibilities clear. Put supplementary information in tooltips or popovers rather than inline; see [`ui-design`](../ui-design/SKILL.md#keep-extra-information-out-of-the-page-flow).
 
 #### Conditional rendering
 
